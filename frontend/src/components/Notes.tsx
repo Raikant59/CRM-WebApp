@@ -17,13 +17,17 @@ const Notes: React.FC = () => {
 
   const addNote = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await axios.post('/api/notes', { text });
-    setNotes([...notes, res.data]);
-    setText('');
+    try {
+      const res = await axios.post('/api/notes', { text });
+      setNotes([...notes, res.data]);
+      setText('');
+    } catch (error) {
+      console.error('Error adding note:', error);
+    }
   };
 
   return (
-    <div className="section">
+    <div className="section notes-container">
       <h2>Notes</h2>
       <form onSubmit={addNote} className="notes-form">
         <input value={text} onChange={e => setText(e.target.value)} placeholder="Add a note..." required className="notes-input" />

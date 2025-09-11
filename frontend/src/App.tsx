@@ -47,9 +47,9 @@ const MainApp: React.FC = () => {
   }
 
   return (
-    <>
+    <div className="app-wrapper">
       <Navbar page={page} setPage={setPage} onLogout={logout} />
-      <div className="app-container">
+      <div className={page === 'notes' ? "main-content" : "app-container main-content"}>
         {page === 'main' && <MainOverview />}
         {page === 'notes' && <Notes />}
         {page === 'reports' && <Reports />}
@@ -58,7 +58,7 @@ const MainApp: React.FC = () => {
         {page === 'tasks' && <TaskList />}
       </div>
       <Footer />
-    </>
+    </div>
   );
 };
 
