@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../auth';
 import GoogleSignInButton from './GoogleSignInButton';
+import AuthLayout from './AuthLayout';
 
 const Login: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
   const { login } = useAuth();
@@ -19,7 +20,7 @@ const Login: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
   };
 
   return (
-    <div className="auth-center">
+    <AuthLayout>
       <div className="auth-card">
         <h2>Sign In</h2>
         <form onSubmit={handleSubmit}>
@@ -29,13 +30,13 @@ const Login: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
         </form>
         <div className="auth-or">or</div>
         <GoogleSignInButton onClick={handleGoogle} />
-  {error && <div className="blue auth-msg">{error}</div>}
+        {error && <div className="blue auth-msg">{error}</div>}
         <div className="auth-switch">
           Don't have an account?{' '}
           <button type="button" onClick={onSwitch} className="auth-link">Sign up</button>
         </div>
       </div>
-    </div>
+    </AuthLayout>
   );
 };
 export default Login;
