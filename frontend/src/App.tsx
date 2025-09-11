@@ -49,7 +49,7 @@ const MainApp: React.FC = () => {
   return (
     <div className="app-wrapper">
       <Navbar page={page} setPage={setPage} onLogout={logout} />
-      <div className={page === 'notes' ? "main-content" : "app-container main-content"}>
+      <div className={`app-container main-content ${['reports', 'settings', 'activity', 'notes'].includes(page) ? 'full-screen-content' : ''}`}>
         {page === 'main' && <MainOverview />}
         {page === 'notes' && <Notes />}
         {page === 'reports' && <Reports />}

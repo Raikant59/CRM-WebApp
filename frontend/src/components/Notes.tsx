@@ -27,7 +27,7 @@ const Notes: React.FC = () => {
   };
 
   return (
-    <div className="section notes-container">
+    <div className="section notes-container full-screen-section">
       <h2>Notes</h2>
       <form onSubmit={addNote} className="notes-form">
         <input value={text} onChange={e => setText(e.target.value)} placeholder="Add a note..." required className="notes-input" />

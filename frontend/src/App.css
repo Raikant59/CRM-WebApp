@@ -114,12 +114,33 @@ li:hover {
   border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
+.full-screen-content {
+  width: 95%;
+  height: 95%;
+  padding-left: 2rem;
+  margin: 0;
+  max-width: none;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+}
+
+
 .section {
   margin-bottom: 3rem;
   padding: 2rem;
   border-radius: 16px;
   background: var(--card-background);
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.full-screen-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
 }
 
 /* ==============================

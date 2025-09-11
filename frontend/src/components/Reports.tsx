@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Reports: React.FC = () => (
-  <div className="section">
+  <div className="section full-screen-section">
     <h2>Reports</h2>
     <p>Charts and analytics coming soon!</p>
   </div>
